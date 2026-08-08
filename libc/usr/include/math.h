@@ -33,5 +33,6 @@ double pow(double, double);
 double sqrt(double);
 float fabsf(float);
 float sqrtf(float);
+int factorial(int);
 
 #endif

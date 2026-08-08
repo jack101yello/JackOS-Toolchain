@@ -50,6 +50,40 @@ int ctoi(const char c) {
     return (int)((unsigned)c - '0');
 }
 
+double atof(const char* s) {
+	double a = 0.0;
+	int sign = 1;
+	while(*s == ' ' || *s == '\t' || *s == '\n') {
+		++s;
+	}
+
+	if(*s == '-') {
+		sign = -1;
+		++s;
+	}
+	else if(*s == '+') {
+		++s;
+	}
+
+	while(*s >= '0' && *s <= '9') {
+		a = a * 10.0 + (*s - '0');
+		++s;
+	}
+
+	if(*s == '.') {
+		++s;
+		double power = 1.0;
+		while(*s >= '0' && *s <= '9') {
+			a = a * 10.0 + (*s - '0');
+			power *= 10.0;
+			++s;
+		}
+		a /= power;
+	}
+
+	return sign * a;
+}
+
 extern double intpow(double, int);
 
 long atol(const char* str) {
@@ -68,11 +102,11 @@ void* bsearch(const void* key, const void* base, size_t nitems, size_t size, int
     /* I solve this recursively, which seems satisfying I suppose,
     but I'm not convinced that this is the best way to binary search. */
     if(nitems == 0) return NULL;
-    void* pivot = base + nitems/2; // There's nothing left to check
+    void* pivot = (void*)(base + nitems/2); // There's nothing left to check
     if(comparison(key, pivot) == 0) { // We've found it!
         return pivot;
     }
-    else if(comparison(key, pivot < 0)) { // The key is earlier than the pivot
+    else if(comparison(key, pivot) < 0) { // The key is earlier than the pivot
         return bsearch(key, base, nitems/2, size, comparison);
     }
     // The key must be later than the pivot
@@ -155,4 +189,8 @@ void exit(int status) {
         : "a"(0x5)
     );
     while(1);
+}
+
+int system(const char* command) {
+	return -1;
 }

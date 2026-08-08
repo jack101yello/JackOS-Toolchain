@@ -3,6 +3,7 @@
 
 #include "sys/types.h"
 #include "sys/syscall_codes.h"
+#include <stdarg.h>
 
 #define SEEK_SET 0
 #define SEEK_CUR 1
@@ -48,7 +49,7 @@ int getchar(void);
 void perror(const char*);
 int printf(const char* __restrict, ...);
 int putc(int, FILE*);
-int putchar(int);
+int putchar(char);
 int puts(const char*);
 int remove(const char*);
 int rename(const char*, const char*);
@@ -56,12 +57,14 @@ void rewind(FILE*);
 int scanf(const char*, ...);
 int setvbuf(FILE*, char*, int, uint32_t);
 int sprintf(char * __restrict, const char* __restrict, ...);
+int snprintf(char* str, size_t size, const char* format, ...);
 int sscanf(const char*, const char *, ...);
 FILE* tmpfile(void);
 int ungetc(int, FILE*);
-int vfprintf(FILE*, const char * __restrict, __va_list);
+int vfprintf(FILE*, const char * __restrict, ...);
 int vprintf(const char* __restrict, __va_list);
 int vsprintf(const char* __restrict, const char * __restrict, __va_list);
+int vsnprintf(char*, size_t, const char*, va_list);
 int fputs(const char*, FILE*);
 int fileno(FILE*);
 #ifdef __cplusplus
