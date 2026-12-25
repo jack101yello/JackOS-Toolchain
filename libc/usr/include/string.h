@@ -29,5 +29,6 @@ char* strpbrk(const char*, const char*);
 char* strrchr(const char*, int);
 char* strstr(const char*, const char*);
 char* strdup(const char*);
+char* strrev(const char*, char*);
 
 #endif

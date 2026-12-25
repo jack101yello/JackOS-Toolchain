@@ -122,3 +122,12 @@ char* strdup(const char* str) {
 	}
 	return ptr;
 }
+
+char* strrev(const char* src, char* buf) {
+	int len = strlen(src);
+	for(int i = 0; i < len; i++) {
+		buf[len - i - 1] = src[i];
+	}
+	buf[len] = '\0';
+	return buf;
+}

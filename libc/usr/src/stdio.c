@@ -22,9 +22,16 @@ int printf(const char* message, ...) {
 	va_start(args, message);
 	while(*s != '\0') {
 		if(*s == '%') {
-			if(*(s+1) == 's') {
-				puts(va_arg(args, char*));
-				++s;
+			switch(*(s+1)) {
+				case 's':
+					puts(va_arg(args, char*));
+					++s;
+					break;
+				case 'i':
+					char* buffer;
+					puts(itoa(va_arg(args, int), buffer, 10));
+					++s;
+					break;
 			}
 		}
 		else {
@@ -48,15 +55,28 @@ int snprintf(char* buffer, size_t size, const char* format, ...) {
 	int count = 0;
 	while(*s != '\0' && count < size - 1) {
 		if(*s == '%') {
+			char* newstring;
+			int len;
 			switch(*(s+1)) {
 				case 's':
-					char* newstring = va_arg(args, char*);
-					int len = strlen(newstring);
+					newstring = va_arg(args, char*);
+					len = strlen(newstring);
 					for(int i = 0; i < len; i++) {
 						buffer[count++] = newstring[i];
 					}
 					--count;
 					++s;
+					break;
+				case 'i':
+					itoa(va_arg(args, int), newstring, 10);
+					len = strlen(newstring);
+					for(int i = 0; i < len; i++) {
+						buffer[count++] = newstring[i];
+					}
+					--count;
+					++s;
+					break;
+				default:
 					break;
 			}
 		}
@@ -80,6 +100,15 @@ int vsnprintf(char* buffer, size_t size, const char* format, va_list args) {
 				case 's':
 					char* newstring = va_arg(args, char*);
 					int len = strlen(newstring);
+					for(int i = 0; i < len; i++) {
+						buffer[count++] = newstring[i];
+					}
+					--count;
+					++s;
+					break;
+				case 'i':
+					itoa(va_arg(args, int), newstring, 10);
+					len = strlen(newstring);
 					for(int i = 0; i < len; i++) {
 						buffer[count++] = newstring[i];
 					}

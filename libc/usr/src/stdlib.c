@@ -117,6 +117,45 @@ int atoi(const char* str) {
     return (int)atol(str);
 }
 
+char* itoa(int val, char* buf, int base) {
+	char tmp[16];
+	char* tp = tmp;
+	int i;
+	unsigned v;
+
+	int sign = (base == 10 && val < 0);
+	if(sign) {
+		v = -val;
+	}
+	else {
+		v = (unsigned)val;
+	}
+
+	while(v || tp == tmp) {
+		i = v % base;
+		v /= base;
+		if(i < 10) {
+			*tp++ = i+'0';
+		}
+		else {
+			*tp++ = i + 'a' - 10;
+		}
+	}
+
+	int len = tp - tmp;
+
+	if(sign) {
+		*buf++ = '-';
+		++len;
+	}
+
+	while(tp > tmp) {
+		*buf++ = *--tp;
+	}
+
+	return buf;
+}
+
 div_t div(int a, int b) {
     div_t result;
     result.quot = a/b;

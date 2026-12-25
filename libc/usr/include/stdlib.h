@@ -31,6 +31,7 @@ char* getenv(const char* msg);
 void* calloc(uint32_t num, uint32_t size);
 int abs(int n);
 double atof(const char*);
+char* itoa(int, char* buf, int base);
 long atol(const char*);
 void* bsearch(const void*, const void*, size_t, size_t, int (*)(const void*, const void*));
 div_t div(int, int);

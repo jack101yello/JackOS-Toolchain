@@ -5,7 +5,6 @@ export LOCAL=$(pwd)
 export SYSROOT=$LOCAL/libc
 
 echo "Configuring JackOS cross compiler. Please note that this will take a while."
-read -p "Press [Enter] key to continue..."
 
 rm -rf "$SYSROOT/usr/build"
 mkdir -p "$SYSROOT/usr/build"
